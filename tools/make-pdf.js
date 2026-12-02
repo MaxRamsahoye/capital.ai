@@ -130,6 +130,7 @@ const CSS = `
   /* the opening quotes, and the box, each on a page of their own, centred */
   .quote-page, .callout-page { break-before: page; break-after: page; min-height: 248mm; display: flex; flex-direction: column; justify-content: center; }
   .quote-page .epigraph:first-child { margin-top: 0; }
+  .intro-heading { margin-top: 0; }
   .quote-page .epigraph:last-child { margin-bottom: 0; }
   .callout-page .callout { margin: 0; }
   /* each Part's heading alone on its page, a little larger, centred top to
@@ -186,6 +187,15 @@ const CSS = `
         wrap.className = 'quote-page';
         quotes[0].before(wrap);
         quotes.forEach((q) => wrap.appendChild(q));
+      }
+      // the Introduction's heading (left out on the site) above its first
+      // paragraph
+      const first = intro.querySelector(':scope > p');
+      if (first) {
+        const h = document.createElement('h2');
+        h.className = 'intro-heading';
+        h.innerHTML = 'Introduction: Artificial Intelligence, Capitalism <span class="amp">&amp;</span> Existential Risk';
+        first.before(h);
       }
     }
     // each Part's heading on a page of its own, before the Part (and after
