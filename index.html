@@ -892,7 +892,7 @@
       font-size: 16px;
       letter-spacing: -0.01em;
       font-weight: 500;
-      color: var(--accent);
+      color: var(--canvas-accent);
       margin: 0 0 14px;
     }
 
@@ -929,18 +929,21 @@
     }
 
     .toc .toc-sub a {
-      color: color-mix(in srgb, var(--accent) 72%, var(--canvas-bg));
+      color: color-mix(in srgb, var(--canvas-ink) 65%, var(--canvas-bg));
+    }
+
+    /* the vertical bar in each Part's name in the theme's green */
+    .toc .toc-bar {
+      color: var(--accent);
     }
 
     .toc a.toc-current {
-      color: var(--accent);
+      color: var(--canvas-ink);
       font-weight: 600;
     }
 
-    /* the menu in the theme's accent: Parts in it, their chapters a lighter
-       tint of it, the part being read in bold */
     .toc a {
-      color: var(--accent);
+      color: var(--canvas-ink);
       text-decoration: none;
       border-bottom: 1px solid transparent;
     }
@@ -960,7 +963,7 @@
     }
 
     .toc a:hover {
-      border-bottom-color: var(--accent);
+      border-bottom-color: var(--canvas-ink);
     }
 
     .main-area {
@@ -3005,7 +3008,16 @@
       function tocLink(href, text, target) {
         var a = document.createElement('a');
         a.href = href;
-        a.textContent = text;
+        // the vertical bar in "Part 1 | ..." in the theme's green
+        text.split(' | ').forEach(function (part, i) {
+          if (i) {
+            var bar = document.createElement('span');
+            bar.className = 'toc-bar';
+            bar.textContent = '|';
+            a.append(' ', bar, ' ');
+          }
+          a.append(part);
+        });
         tocTargets.push({ el: target, link: a });
         return a;
       }
