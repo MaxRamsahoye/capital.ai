@@ -34,12 +34,15 @@
       --canvas-bg: #ffffff;
       --canvas-ink: #000000;
       --muted: #8c8c8c;
+      /* the Capital-AI's accent on civilisational.papers */
+      --accent: #438453;
       --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif;
     }
 
     html[data-theme="dark"] {
       --canvas-bg: #000000;
       --canvas-ink: #ffffff;
+      --accent: #7df59a;
     }
 
     /* the scrollbar hidden: the progress bar down the right stands in for it */
@@ -323,11 +326,11 @@
     }
 
     .pv-progress::before {
-      background: color-mix(in srgb, var(--canvas-ink) 14%, transparent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
 
     .pv-progress-fill {
-      background: var(--canvas-ink);
+      background: var(--accent);
       transform: scaleY(0);
       transform-origin: top;
     }

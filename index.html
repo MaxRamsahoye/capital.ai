@@ -126,6 +126,8 @@
       --canvas-track-tint: rgba(0, 0, 0, 0.08);
       --muted: #8c8c8c;
       --link-blue: #1a3a9c;
+      /* the progress bar and the lines between the Parts */
+      --accent: var(--canvas-ink);
       /* colours for the inverse Overview and footer, and the blue that reads on them */
       --inverse-bg: #fbf6ec;
       --inverse-ink: #000000;
@@ -179,17 +181,19 @@
       --canvas-ink: #ffffff;
       --canvas-accent: #ffffff;
       --canvas-track-tint: rgba(255, 255, 255, 0.15);
-      --selection-bg: rgba(195, 198, 202, 0.3);
-      --note-highlight: #33363a;
-      --rule: #2b2d30;
+      --selection-bg: rgba(125, 245, 154, 0.3);
+      --note-highlight: #0c2a17;
+      --rule: #0c2a17;
       --muted: #8c8c8c;
-      --link-blue: #c3c6ca;
-      /* a near-black grey for the bands, footer and box, set just off the
-         black page; the Contents band a shade darker still */
-      --inverse-bg: #161719;
-      --inverse-bg-alt: #0d0e0f;
-      --inverse-ink: #eceef0;
-      --inverse-link: #c3c6ca;
+      --link-blue: #7df59a;
+      --accent: #7df59a;
+      /* the Capital-AI's colours on civilisational.papers in dark mode: mint
+         on its near-black green for the bands, footer and box; the Contents
+         band a shade darker */
+      --inverse-bg: #03130a;
+      --inverse-bg-alt: #020c06;
+      --inverse-ink: #7df59a;
+      --inverse-link: #7df59a;
     }
 
     /* b (white theme only) cycles the Overview and footer: black
@@ -220,14 +224,16 @@
       --inverse-link: #8ab4f8;
     }
 
-    /* black: the default band, with the silver grey accent */
+    /* the default band: the Capital-AI's colours on civilisational.papers
+       (its cover: mint on a near-black green; its accent: a mid green) */
     html.band-black:not([data-theme]) {
-      --link-blue: #5f646a;
-      --selection-bg: rgba(170, 175, 181, 0.35);
-      --note-highlight: #e8eaec;
-      --inverse-bg: #000000;
-      --inverse-ink: #ffffff;
-      --inverse-link: #c3c6ca;
+      --link-blue: #438453;
+      --accent: #438453;
+      --selection-bg: rgba(125, 245, 154, 0.35);
+      --note-highlight: #e3f5e8;
+      --inverse-bg: #03130a;
+      --inverse-ink: #7df59a;
+      --inverse-link: #7df59a;
     }
 
     /* c: colour — blue accent; links stay semi-bold */
@@ -695,11 +701,11 @@
     }
 
     .pv-progress::before {
-      background: color-mix(in srgb, var(--canvas-ink) 22%, transparent);
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
     .pv-progress-fill {
-      background: var(--canvas-ink);
+      background: var(--accent);
       transform: scaleY(0);
       transform-origin: top;
     }
@@ -735,7 +741,7 @@
     }
 
     .progress-ring-fill {
-      stroke: var(--link);
+      stroke: var(--accent);
     }
 
     body.past-overview .progress-ring {
@@ -1616,7 +1622,7 @@
       width: 100vw;
       height: 2px;
       transform: translateX(-50%);
-      background: var(--canvas-ink);
+      background: var(--accent);
     }
 
     /* a passage set in from the left, its subheading in italics (AI as

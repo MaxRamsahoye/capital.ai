@@ -27,7 +27,7 @@ const CSS = `
   @page {
     size: A4;
     margin: 24mm 24mm 22mm;
-    @bottom-left { content: 'capital.ai'; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #39ff14; vertical-align: middle; }
+    @bottom-left { content: 'capital.ai'; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #438453; vertical-align: middle; }
     @bottom-right { content: counter(page); font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #777; vertical-align: middle; }
   }
   @page :first {
@@ -35,7 +35,7 @@ const CSS = `
   }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; font-family: 'ET Bembo', Georgia, serif; font-size: 14.5pt; line-height: 1.42; color: #000; }
-  a { color: #5f646a; text-decoration: none; }
+  a { color: #438453; text-decoration: none; }
   .amp { font-style: normal; }
   /* the title on a page of its own, a little below the middle */
   .title-page { padding-top: 92mm; break-after: page; }
@@ -74,7 +74,7 @@ const CSS = `
   .article-figure .figure-images img:last-child { border-radius: 0 3pt 3pt 0; }
   .article-figure figcaption { margin-top: 13pt; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #8c8c8c; }
   /* a black line across the whole page between the Parts (above Parts 2 and 3) */
-  :is(#part-2, #part-3) { border-top: 1.5pt solid #000; margin: 26pt -24mm 0; padding: 24pt 24mm 0; }
+  :is(#part-2, #part-3) { border-top: 1.5pt solid #438453; margin: 26pt -24mm 0; padding: 24pt 24mm 0; }
   :is(#part-2, #part-3) > h2:first-child { margin-top: 0; }
   /* lists with a bold label for each item, an em dash before each */
   .label-list { list-style: none; margin: 0 0 9pt; padding: 0; }
@@ -82,7 +82,7 @@ const CSS = `
   .label-list li::before { content: '\\2014\\00a0\\00a0'; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
   /* a box set apart from the text in the band's black, slightly rounded */
-  .callout { margin: 16pt 0; padding: 12pt 14pt; border-radius: 4pt; background: #000; color: #fff; font-size: 13pt; line-height: 1.38; }
+  .callout { margin: 16pt 0; padding: 12pt 14pt; border-radius: 4pt; background: #03130a; color: #7df59a; font-size: 13pt; line-height: 1.38; }
   .callout h4 { font-size: 13pt; }
   .callout > :first-child { margin-top: 0; }
   .callout > :last-child { margin-bottom: 0; }
@@ -93,12 +93,12 @@ const CSS = `
   /* the sections in the site's band (the Overview, then Basis and Contents
      together) on pages of their own in its midnight green, edge to edge,
      their text centred on the page */
-  @page band { margin: 0; background: #000; @bottom-left { content: none; } @bottom-right { content: none; } }
+  @page band { margin: 0; background: #03130a; @bottom-left { content: none; } @bottom-right { content: none; } }
   .band-page {
     page: band; break-before: page; break-inside: avoid;
     box-sizing: border-box; min-height: 296.5mm; padding: 24mm;
     display: flex; flex-direction: column; justify-content: center;
-    background: #000; color: #fff;
+    background: #03130a; color: #7df59a;
   }
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
@@ -109,7 +109,7 @@ const CSS = `
   .band-page section > :last-child { margin-bottom: 0; }
   /* the darker band of the site (Basis): edge to edge across its page, in
      the darker shade of the midnight green */
-  .band-page section.band-alt { margin: 0 -24mm; padding: 16mm 24mm; background: #000; border-top: 0.75pt solid #fff; }
+  .band-page section.band-alt { margin: 0 -24mm; padding: 16mm 24mm; background: #03130a; border-top: 0.75pt solid #7df59a; }
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
