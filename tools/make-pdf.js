@@ -137,6 +137,7 @@ const CSS = `
      bottom; the Part's text starts the page after (so no dividing line) */
   .part-page { break-before: page; break-after: page; min-height: 248mm; display: flex; flex-direction: column; justify-content: center; }
   .part-page h2 { margin: 0; font-size: 28pt; line-height: 1.2; }
+  .part-bar { color: #438453; }
   .part-page + section { break-before: page; border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
   .part-page + section > h3:first-child { margin-top: 0; }
   /* the article proper starts on a page of its own */
