@@ -57,9 +57,9 @@ const CSS = `
   .epigraph { margin: 28pt 0 28pt 1.6em; break-inside: avoid; }
   .epigraph blockquote { margin: 0; }
   .epigraph blockquote p { margin: 0; font-style: italic; }
-  .epigraph figcaption { margin-top: 3pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #8c8c8c; }
+  .epigraph figcaption { margin-top: 3pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #438453; }
   /* longer quotations: set in, with a thin rule */
-  .block-quote { margin: 16pt 0 16pt; padding-left: 1em; border-left: 0.5pt solid #b0b2b6; }
+  .block-quote { margin: 16pt 0 16pt; padding-left: 1em; border-left: 1pt solid #438453; }
   .block-quote p { margin: 0; font-size: 13pt; line-height: 1.38; }
   /* quotes together: closer to each other than to the text around them */
   .epigraph:has(+ .epigraph) { margin-bottom: 9pt; }
