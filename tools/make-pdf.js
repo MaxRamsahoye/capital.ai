@@ -132,7 +132,11 @@ const CSS = `
   .quote-page .epigraph:first-child { margin-top: 0; }
   .intro-heading { margin-top: 0; }
   .quote-page .epigraph:last-child { margin-bottom: 0; }
-  .callout-page .callout { margin: 0; }
+  /* the box's page: the box's dark green across the whole page, edge to
+     edge (no margins' name or number on it), its text set as on the others */
+  @page boxpage { margin: 0; background: #03130a; @bottom-left { content: none; } @bottom-right { content: none; } }
+  .callout-page { page: boxpage; box-sizing: border-box; min-height: 296.5mm; padding: 24mm; background: #03130a; }
+  .callout-page .callout { margin: 0; padding: 0; border-radius: 0; background: none; }
   /* each Part's heading alone on its page, a little larger, centred top to
      bottom; the Part's text starts the page after (so no dividing line) */
   .part-page { break-before: page; break-after: page; min-height: 248mm; display: flex; flex-direction: column; justify-content: center; }
