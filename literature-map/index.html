@@ -589,6 +589,153 @@
       height: 28px;
     }
 
+    /* the canvas: from the end of the Contents band to the footer. While it
+       is in view the progress ring (top left), the site's name (top right),
+       the side menu and the up arrow show, as on the article */
+    .progress-ring {
+      position: fixed;
+      top: 31px;
+      left: 40px;
+      width: 28px;
+      height: 28px;
+      transform: rotate(-90deg);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .progress-ring-track {
+      stroke: color-mix(in srgb, var(--canvas-ink) 10%, transparent);
+    }
+
+    .progress-ring-fill {
+      stroke: var(--accent);
+    }
+
+    .canvas-title {
+      position: fixed;
+      top: 24px;
+      right: 40px;
+      z-index: 40;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--canvas-ink);
+      text-decoration: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    body.in-canvas .progress-ring,
+    body.in-canvas .canvas-title {
+      opacity: 1;
+    }
+
+    body.in-canvas .canvas-title {
+      pointer-events: auto;
+    }
+
+    /* only where the margins beside the text have room for them */
+    @media (max-width: 833px) {
+      .progress-ring { display: none; }
+    }
+
+    @media (max-width: 1099px) {
+      .canvas-title { display: none; }
+    }
+
+    /* the side menu: fixed at the middle left; it shows as the canvas is
+       scrolled, fades after a moment, and comes back while the pointer is
+       in the empty column left of the text */
+    .toc {
+      position: fixed;
+      top: 50%;
+      left: 40px;
+      transform: translateY(-50%);
+      z-index: 45;
+      width: clamp(180px, 50vw - 460px, 280px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+    }
+
+    body.toc-open .toc {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease, visibility 0s;
+    }
+
+    @media (max-width: 1279px) {
+      .toc { display: none; }
+    }
+
+    .toc-label {
+      margin: 0 0 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--canvas-ink);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc li {
+      margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .toc a {
+      color: color-mix(in srgb, var(--canvas-ink) 65%, var(--canvas-bg));
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .toc a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .toc a.toc-current {
+      color: var(--canvas-ink);
+      font-weight: 600;
+    }
+
+    .toc .toc-bar {
+      color: var(--accent);
+    }
+
+    /* the progress bar only beside the canvas */
+    .pv-progress {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    }
+
+    .pv-progress.pv-shown {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease, visibility 0s;
+    }
+
     @media (max-width: 1180px) {
       :root { --column: 660px; }
     }
@@ -987,6 +1134,15 @@
     </div>
   </footer>
 
+  <a class="canvas-title" href="#" aria-label="Back to the top">The<br>Capital-AI</a>
+  <svg class="progress-ring" viewBox="0 0 30 30" aria-hidden="true">
+    <circle class="progress-ring-track" cx="15" cy="15" r="13"/>
+    <circle class="progress-ring-fill" cx="15" cy="15" r="13"/>
+  </svg>
+  <nav class="toc" aria-label="Sections">
+    <p class="toc-label">Contents</p>
+    <ol></ol>
+  </nav>
   <div class="pv-progress" aria-hidden="true"><div class="pv-progress-fill"></div></div>
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
     <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
@@ -995,30 +1151,87 @@
   </button>
   <script>
     (function () {
-      // the progress bar: fills as the page is read; click or drag to move
       var bar = document.querySelector('.pv-progress'), fill = bar.firstElementChild, dragging = false;
-      function max() { return document.documentElement.scrollHeight - window.innerHeight; }
-      function update() {
-        var m = max();
-        fill.style.transform = 'scaleY(' + (m > 0 ? Math.min(1, Math.max(0, window.scrollY / m)) : 0) + ')';
+      var ring = document.querySelector('.progress-ring-fill'), RING = 2 * Math.PI * 13;
+      ring.style.strokeDasharray = RING + ' ' + RING;
+      var band = document.querySelector('.lit-contents'), footer = document.querySelector('.site-footer');
+      var up = document.querySelector('.scroll-top-btn');
+      // the canvas: from the end of the Contents band to the footer
+      function range() {
+        var top = band.getBoundingClientRect().bottom + window.scrollY;
+        var bottom = footer.getBoundingClientRect().top + window.scrollY;
+        return { top: top, bottom: bottom, span: Math.max(1, bottom - top - window.innerHeight) };
       }
-      function seek(y) {
-        var r = bar.getBoundingClientRect();
-        window.scrollTo(0, Math.min(1, Math.max(0, (y - r.top) / r.height)) * max());
+      function update() {
+        var r = range(), y = window.scrollY, vh = window.innerHeight;
+        var f = Math.min(1, Math.max(0, (y - r.top) / r.span));
+        fill.style.transform = 'scaleY(' + f + ')';
+        ring.style.strokeDashoffset = RING * (1 - f);
+        // the bar drawn only beside the canvas, cut off above and below it
+        var cutTop = Math.min(vh, Math.max(0, r.top - y));
+        var cutBottom = Math.min(vh, Math.max(0, y + vh - r.bottom));
+        bar.style.clipPath = 'inset(' + cutTop + 'px 0 ' + cutBottom + 'px 0)';
+        bar.classList.toggle('pv-shown', dragging || cutTop + cutBottom < vh - 4);
+        // the ring, the site's name and the up arrow while the canvas fills the top
+        var inCanvas = y > r.top - 40 && footer.getBoundingClientRect().top > vh;
+        document.body.classList.toggle('in-canvas', inCanvas);
+        up.classList.toggle('visible', y > vh);
+      }
+      function seek(cy) {
+        var b = bar.getBoundingClientRect(), r = range();
+        window.scrollTo({ top: r.top + Math.min(1, Math.max(0, (cy - b.top) / b.height)) * r.span, behavior: 'instant' });
       }
       bar.addEventListener('pointerdown', function (e) { dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add('pv-dragging'); seek(e.clientY); });
       bar.addEventListener('pointermove', function (e) { if (dragging) seek(e.clientY); });
       ['pointerup', 'pointercancel'].forEach(function (t) { bar.addEventListener(t, function () { dragging = false; bar.classList.remove('pv-dragging'); }); });
+      up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.querySelector('.canvas-title').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
       update();
-      // back to the top
-      var up = document.querySelector('.scroll-top-btn');
-      function show() { up.classList.toggle('visible', window.scrollY > window.innerHeight); }
-      up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      window.addEventListener('scroll', show, { passive: true });
-      show();
+
+      // the side menu: each section (its > in the accent) and the references,
+      // the one being read in bold
+      var list = document.querySelector('.toc ol'), targets = [];
+      document.querySelectorAll('.lit-section, .lit-refs').forEach(function (sec) {
+        var h = sec.querySelector('h2'), li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + sec.id;
+        a.textContent = h.textContent.replace(/^\s*>\s*/, '').replace(/\s+/g, ' ').trim();
+        li.appendChild(a); list.appendChild(li);
+        targets.push({ el: sec, link: a });
+      });
+      var current = null;
+      function mark() {
+        var line = window.innerHeight * 0.35, found = null;
+        targets.forEach(function (t) { if (t.el.getBoundingClientRect().top <= line) found = t; });
+        if (found === current) return;
+        if (current) current.link.classList.remove('toc-current');
+        if (found) found.link.classList.add('toc-current');
+        current = found;
+      }
+      // it shows as the canvas is scrolled, fades after 1.5 seconds, and
+      // comes back while the pointer is in the column left of the text
+      var toc = document.querySelector('.toc'), column = document.querySelector('.lit-sections');
+      var active = false, hovering = false, timer = null;
+      function setOpen(on) { document.body.classList.toggle('toc-open', on); }
+      function fadeLater() { clearTimeout(timer); timer = setTimeout(function () { if (!hovering) setOpen(false); }, 1500); }
+      function check() {
+        mark();
+        var now = band.getBoundingClientRect().bottom < 0 && footer.getBoundingClientRect().top > window.innerHeight;
+        if (now !== active) { active = now; if (!active) { clearTimeout(timer); setOpen(false); return; } }
+        if (active) { setOpen(true); fadeLater(); }
+      }
+      document.addEventListener('mousemove', function (e) {
+        var inColumn = e.clientX < column.getBoundingClientRect().left || toc.contains(e.target);
+        if (inColumn === hovering) return;
+        hovering = inColumn;
+        if (!active) return;
+        if (hovering) { clearTimeout(timer); setOpen(true); } else fadeLater();
+      });
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     })();
   </script>
 </body>
