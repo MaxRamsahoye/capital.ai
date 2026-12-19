@@ -141,12 +141,9 @@
     .lit-header {
       width: min(960px, calc(100vw - 48px));
       margin: 0 auto;
-      min-height: calc(100svh - 90px);
-      padding: 120px 0 80px;
+      /* no longer a full screen: the prose follows close beneath */
+      padding: 200px 0 64px;
       box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
     }
 
     .lit-author {
@@ -598,7 +595,7 @@
 
     @media (max-width: 600px) {
       .site-title { top: 18px; left: 24px; font-size: 15px; }
-      .lit-header { padding-top: 96px; }
+      .lit-header { padding-top: 120px; padding-bottom: 48px; }
       .lit-subtitle { font-size: 19px; }
       .epigraph { margin-left: 1.2em; }
       .scroll-top-btn { right: 21px; bottom: 24px; }
@@ -616,7 +613,6 @@
 
   <main>
     <header class="lit-header">
-      <p class="lit-author">Max Ramsahoye</p>
       <h1 class="lit-title">Literature Map</h1>
       <p class="lit-subtitle">Capitalism as Unaligned Artificial Superintelligence</p>
       <p class="lit-source">From the Capitalism page of <a href="https://cybersynergetic.com/#capitalism" target="_blank" rel="noopener">cybersynergetic</a>, a literature map of the civilisational superintelligence alignment problem</p>
