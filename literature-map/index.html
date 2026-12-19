@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Literature Map: capitalism as unaligned artificial superintelligence, the works that make the case, from The Capital-AI.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=c" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=c">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=c">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=c">
+  <script>
+    try {
+      // the theme chosen on the article (t), or else the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('capitalai.theme');
+      if (t && localStorage.getItem('capitalai.themeSystem') !== sys) t = null;
+      if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  </script>
+  <title>Literature Map &mdash; The Capital-AI</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Capital-AI">
+  <meta property="og:title" content="Literature Map &mdash; The Capital-AI">
+  <meta property="og:description" content="Capitalism as unaligned artificial superintelligence: the works that make the case.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'ET Bembo'; src: url('../fonts/ETBembo-RomanOSF.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'ET Bembo'; src: url('../fonts/ETBembo-SemiBoldOSF.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'ET Bembo'; src: url('../fonts/et-book-bold-line-figures.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'ET Bembo'; src: url('../fonts/ETBembo-DisplayItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+    /* the article's colours: the Capital-AI's on civilisational.papers */
+    :root {
+      --canvas-bg: #ffffff;
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+      --accent: #438453;
+      --highlight: #e3f5e8;
+      --band-bg: #03130a;
+      --band-ink: #7df59a;
+      --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif;
+      --column: 760px;
+    }
+
+    html[data-theme="dark"] {
+      --canvas-bg: #000000;
+      --canvas-ink: #ffffff;
+      --accent: #7df59a;
+      --highlight: #0c2a17;
+    }
+
+    /* the scrollbar hidden: the progress bar down the right stands in for it */
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    ::selection {
+      background: rgba(125, 245, 154, 0.35);
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas-bg);
+      color: var(--canvas-ink);
+      font-family: var(--serif);
+      animation: page-in 0.5s ease;
+    }
+
+    @keyframes page-in {
+      from { opacity: 0; }
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .amp {
+      font-style: normal;
+    }
+
+    /* the site's name in the top-left corner, as on the article */
+    .site-title {
+      position: absolute;
+      z-index: 10;
+      top: 24px;
+      left: 40px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--canvas-ink);
+      text-decoration: none;
+    }
+
+    /* the pages, centred along the top, as on the other sites */
+    .top-nav {
+      position: absolute;
+      z-index: 30;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--canvas-ink);
+    }
+
+    .top-nav a[aria-current="page"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 1023px) {
+      .top-nav { display: none; }
+    }
+
+    /* the first screen: author, title and subtitle, left-aligned */
+    .lit-header {
+      width: min(960px, calc(100vw - 48px));
+      margin: 0 auto;
+      min-height: calc(100svh - 90px);
+      padding: 120px 0 80px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lit-author {
+      margin: 0 0 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .lit-title {
+      margin: 0 0 24px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: min(52px, calc(min(960px, 100vw - 48px) / 13.6));
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .lit-subtitle {
+      margin: 0;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    .lit-source {
+      margin: 28px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .lit-source a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .lit-source a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    /* the article column */
+    .lit-body {
+      max-width: var(--column);
+      margin: 0 auto;
+      padding: 0 24px;
+      font-size: clamp(20px, 0.485vw + 14.3px, 23px);
+      line-height: 1.3;
+    }
+
+    .lit-body p {
+      margin: 0 0 15px;
+    }
+
+    .lit-intro {
+      margin-bottom: 40px !important;
+    }
+
+    /* the opening quotes: italic, set in, the source below in the accent */
+    .epigraph {
+      max-width: 620px;
+      margin: 0 0 22px 2em;
+    }
+
+    .epigraph:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .epigraph blockquote {
+      margin: 0;
+    }
+
+    .epigraph blockquote p {
+      margin: 0;
+      font-style: italic;
+    }
+
+    .epigraph figcaption {
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.68em;
+      color: var(--accent);
+    }
+
+    .epigraph figcaption em {
+      font-style: italic;
+    }
+
+    /* the contents, in the band's dark green, edge to edge */
+    .lit-contents {
+      margin: 104px 0 0;
+      padding: 96px 24px 88px;
+      background: var(--band-bg);
+      color: var(--band-ink);
+    }
+
+    .lit-contents > * {
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .lit-contents h2 {
+      margin-top: 0;
+      margin-bottom: 28px;
+      font-size: 1.25em;
+      font-weight: 700;
+      font-size: clamp(25px, 0.6vw + 18px, 29px);
+    }
+
+    .lit-contents ol {
+      columns: 2;
+      column-gap: 56px;
+      padding: 0;
+      list-style: none;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    .lit-contents li {
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+
+    .lit-contents li::before {
+      content: '\2014\00a0\00a0';
+    }
+
+    .lit-contents a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .lit-contents a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .lit-contents .count {
+      font-size: 0.75em;
+      opacity: 0.7;
+    }
+
+    .lit-contents .contents-note {
+      margin-top: 18px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 700px) {
+      .lit-contents ol { columns: 1; }
+    }
+
+    /* each section opens with a line across the page in the accent */
+    .lit-section {
+      position: relative;
+      margin-top: 128px;
+      padding-top: 88px;
+      scroll-margin-top: 0;
+    }
+
+    .lit-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100vw;
+      height: 2px;
+      transform: translateX(-50%);
+      background: var(--accent);
+    }
+
+    .lit-contents + .lit-sections .lit-section:first-child {
+      margin-top: 104px;
+      padding-top: 0;
+    }
+
+    .lit-contents + .lit-sections .lit-section:first-child::before {
+      content: none;
+    }
+
+    .lit-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.45em;
+      font-weight: 700;
+      line-height: 1.2;
+      -webkit-text-stroke: 0.4px currentColor;
+    }
+
+    /* the > before each section's name, as on cybersynergetic, in the accent */
+    .part-bar {
+      color: var(--accent);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      -webkit-text-stroke: 0;
+    }
+
+    /* each work: its kind in small capitals, its title in the accent (a link
+       where it has one), and what it says set in with a line beside it, its
+       key phrases highlighted */
+    .work {
+      margin-top: 68px;
+    }
+
+    .work-type {
+      margin: 0 0 8px !important;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.62em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .work-title {
+      margin: 0 0 18px;
+      font-weight: 400;
+      font-size: 1.1em;
+      line-height: 1.3;
+    }
+
+    .work-name {
+      color: var(--accent);
+    }
+
+    .work-name a {
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    }
+
+    .work-name a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .block-quote {
+      margin: 0;
+      padding-left: 1.2em;
+      border-left: 1.5px solid var(--accent);
+    }
+
+    .block-quote p {
+      font-size: 0.87em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+    }
+
+    .block-quote p:last-child {
+      margin-bottom: 0;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* the references, numbered, under the section each belongs to */
+    .lit-refs {
+      position: relative;
+      margin-top: 128px;
+      padding-top: 88px;
+    }
+
+    .lit-refs::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100vw;
+      height: 2px;
+      transform: translateX(-50%);
+      background: var(--accent);
+    }
+
+    .lit-refs h2 {
+      margin: 0 0 8px;
+      font-size: 1.45em;
+      font-weight: 700;
+      -webkit-text-stroke: 0.4px currentColor;
+    }
+
+    .lit-refs .refs-count {
+      margin: 0 0 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .lit-refs h3 {
+      margin: 36px 0 10px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.62em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .lit-refs ol {
+      margin: 0;
+      padding-left: 2.2em;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .lit-refs li {
+      margin-bottom: 8px;
+    }
+
+    .lit-refs li::marker {
+      color: var(--muted);
+    }
+
+    .ref-title {
+      color: var(--canvas-ink);
+    }
+
+    /* the footer, as on the article */
+    .site-footer {
+      margin-top: 128px;
+      padding: 40px 24px 36px;
+      background: var(--band-bg);
+      color: var(--band-ink);
+      position: relative;
+      z-index: 9001;
+    }
+
+    .footer-head {
+      width: min(var(--column), 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 24px;
+      row-gap: 6px;
+    }
+
+    .footer-title {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: min(27px, calc((100vw - 48px) / 16.6));
+      letter-spacing: -0.01em;
+    }
+
+    .footer-title a {
+      text-decoration: none;
+    }
+
+    .footer-pages {
+      margin: 0 0 0 auto;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+    }
+
+    .footer-pages a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-pages a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .footer-quote {
+      margin: 0;
+      font-style: italic;
+      font-size: clamp(16px, calc((100vw - 48px) / 20), 22px);
+    }
+
+    /* the progress bar down the right-hand edge, in the accent */
+    .pv-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      z-index: 9000;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .pv-progress::before,
+    .pv-progress-fill {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 6px;
+      transition: width 0.15s ease;
+    }
+
+    .pv-progress::before {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .pv-progress-fill {
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    .pv-progress:hover::before,
+    .pv-progress:hover .pv-progress-fill,
+    .pv-progress.pv-dragging::before,
+    .pv-progress.pv-dragging .pv-progress-fill {
+      width: 10px;
+    }
+
+    /* back to the top, bottom right, once the first screen has gone */
+    .scroll-top-btn {
+      position: fixed;
+      z-index: 40;
+      right: 40px;
+      bottom: 40px;
+      display: flex;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--canvas-ink);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, color 0.2s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top-btn:hover {
+      color: var(--muted);
+    }
+
+    .scroll-top-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @media (max-width: 1180px) {
+      :root { --column: 660px; }
+    }
+
+    @media (max-width: 600px) {
+      .site-title { top: 18px; left: 24px; font-size: 15px; }
+      .lit-header { padding-top: 96px; }
+      .lit-subtitle { font-size: 19px; }
+      .epigraph { margin-left: 1.2em; }
+      .scroll-top-btn { right: 21px; bottom: 24px; }
+      .lit-section, .lit-refs { margin-top: 96px; padding-top: 64px; }
+      .work { margin-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="site-title" href="../">The<br>Capital-AI</a>
+  <nav class="top-nav" aria-label="Pages">
+    <a href="../">Article</a>
+    <a href="./" aria-current="page">Literature Map</a>
+  </nav>
+
+  <main>
+    <header class="lit-header">
+      <p class="lit-author">Max Ramsahoye</p>
+      <h1 class="lit-title">Literature Map</h1>
+      <p class="lit-subtitle">Capitalism as Unaligned Artificial Superintelligence</p>
+      <p class="lit-source">From the Capitalism page of <a href="https://cybersynergetic.com/#capitalism" target="_blank" rel="noopener">cybersynergetic</a>, a literature map of the civilisational superintelligence alignment problem</p>
+    </header>
+
+    <div class="lit-body">
+      <p class="lit-intro">Market capitalism functions like a superintelligent AI system that optimizes for goals (profit maximization, growth) that aren’t necessarily aligned with human values or wellbeing. Just as an unaligned AI might pursue its objectives through any means necessary &ndash; potentially causing unintended harm while technically succeeding at its programmed task &ndash; capitalism efficiently optimizes for economic metrics while generating negative externalities. The parallel extends to both systems exhibiting emergent intelligence through the aggregation of simple rules, developing instrumental goals like resource acquisition and competition elimination, and proving difficult to control or redirect once they reach sufficient scale and momentum. This framework highlights how distributed systems can appear superintelligent in their optimization capabilities and how we have historically struggled to align economic systems with human values.</p>
+
+          <figure class="epigraph">
+            <blockquote><p>“Many of the major advances in artificial intelligence today are being developed within market economies, typically serving corporate subgoals. One kind of non-aligned agent (corporations) may just make better use of another (transformative AI), and the general populace will suffer as a result even as profits climb. Out-of-control markets are already disempowering us, but transformative AI could exacerbate the situation.”</p></blockquote>
+            <figcaption>&mdash; <em>The AI Objectives Institute Whitepaper</em> (2023, February)</figcaption>
+          </figure>
+
+          <figure class="epigraph">
+            <blockquote><p>“Downsides may be especially significant when it comes to transformative AI. Applying the structure of one value-flattening optimizer (profit-maximizing markets) to directing another (reward-maximizing artificial intelligence) could lead to catastrophic outcomes.”</p></blockquote>
+            <figcaption>&mdash; <em>The Collective Intelligence Project Whitepaper</em> (2023, February)</figcaption>
+          </figure>
+
+          <figure class="epigraph">
+            <blockquote><p>“Capital directs and designs technologies as an extension of market power, as instruments not of human development but of profit accumulation. With the arrival of AI, these instruments now seem to take on a life of their own, rendering capital increasingly autonomous from the human.”</p></blockquote>
+            <figcaption>&mdash; <em>The Rise of AI-Capitalism: An Interview with Nick Dyer-Witheford</em>, Brian Justice (2020, March)</figcaption>
+          </figure>
+    </div>
+
+    <nav class="lit-contents" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+            <li><a href="#market">The Market</a> <span class="count">4</span></li>
+            <li><a href="#capitalism">Capitalism</a> <span class="count">9</span></li>
+            <li><a href="#paperclip">Capitalism as a Paperclip Maximiser</a> <span class="count">9</span></li>
+            <li><a href="#grey-goo">Capitalism as Grey Goo</a> <span class="count">3</span></li>
+            <li><a href="#shoggoth">Capitalism as a Shoggoth with a Smiley Face</a> <span class="count">1</span></li>
+            <li><a href="#chinese-room">Capitalism as Chinese Room <span class="amp">&amp;</span> Mechanical Turk</a> <span class="count">1</span></li>
+            <li><a href="#uacc">Nick Land’s Unconditional Accelerationism u/acc</a> <span class="count">1</span></li>
+      </ol>
+      <p class="contents-note">28 works &middot; 30 references</p>
+    </nav>
+
+    <div class="lit-body lit-sections">
+          <section class="lit-section" id="market">
+            <h2><span class="part-bar">&gt;</span> The Market</h2>
+            <article class="work">
+              <p class="work-type">Academic Paper</p>
+              <h3 class="work-title"><span class="work-name">Markets and Computation</span> <span class="work-by">Section 6.2 ‘The Marketplace of Mind’ by Mark Miller &amp; Eric Drexler (1988)</span></h3>
+              <blockquote class="block-quote">
+                <p>It can be argued that <mark>the most intelligent system now known is human society as a whole</mark>... The argument for society’s intelligence is simple: <mark>people of diverse knowledge and skills, given overall guidance by the incentives of a market system, can accomplish a range of goals which, if accomplished by an individual, would make that individual a super-human supergenius</mark>…a similar concept of intelligence can be applied to individuals, societies, and computational markets…the intelligence of a society may be judged by its ability to achieve goals set by individuals, using resources provided for the purpose. In either case, the nature and degree of intelligence may be identified with a combination of the range of goals that can be achieved, the speed with which they can be achieved, and the efficiency of the means employed. By this measure, <mark>one may associate kinds and degrees of intelligence not only with individuals, but with corporations, with ad-hoc collections of suppliers and subcontractors, and with the markets and institutions that bring such collections together at need.</mark> The idea of intelligence may thus be separated from the ideas of individuality, consciousness, and will... This paper may thus be seen as proposing a form of <mark>multi-agent, societal approach to artificial intelligence.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Research Paper</p>
+              <h3 class="work-title"><span class="work-name">AI Governance: A Research Agenda</span> <span class="work-by">Section 3.1 ‘The Problem of AI Safety’ by Alan Dafoe Centre for the Governance of AI (2018)</span></h3>
+              <blockquote class="block-quote">
+                <p><mark>This problem is analogous to the problem of alignment in capitalism</mark> (of “avoiding market failures”): how to build a legal and regulatory environment so that the profit motive leads firms to produce social value. <mark>History is replete with examples of large negative externalities caused by firms perversely optimizing for profit,</mark> from fraudulent profits produced through ‘creative’ accounting (e.g. Enron), to policies that risk disaster or generate pollution (e.g.Deepwater Horizon oil spill), to firms that actively deceive their investors (e.g. Theranos) or regulators (e.g. Volkswagen emissions scandal). These scandals occur despite the existence of informed humans with “common sense” within the corporations, and the governance institutions being capable of comparable intelligence. Powerful AI systems may lack even that common sense, and could conceivably be much more intelligent than their governing institutions.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Book Chapter</p>
+              <h3 class="work-title"><span class="work-name">‘Our Skynet Moment’ in WTF? What’s the Future and Why It’s Up to Us</span> <span class="work-by">by Tim O’Reilly (2017)</span></h3>
+              <blockquote class="block-quote">
+                <p><mark>We are already in the thrall of a vast, world-spanning machine</mark> that, due to errors in its foundational programming, has developed a disdain for human beings, is working to make them irrelevant, and resists all attempts to bring it back under control. It is not yet intelligent or autonomous, and it still depends on its partnership with humans, but it grows more powerful and more independent every day. We are engaged in a battle for the soul of this machine, and we are losing. <mark>Systems we have built to serve us no longer do so, and we don’t know how to stop them.</mark> If you think I’m talking about Google, or Facebook, or some shadowy program run by the government, you’d be wrong. I’m talking about something we refer to as “the market.”</p>
+                <p>To understand how <mark>the market, that cornerstone of capitalism, is on its way to becoming that long-feared rogue AI, enemy to humanity,</mark> we first need to review some things about artificial intelligence. And then we need to understand how financial markets (often colloquially, and inaccurately, referred to simply as “Wall Street”) have become <mark>a machine that its creators no longer fully understand, and how the goals and operation of that machine have become radically disconnected from the market of real goods and services that it was originally created to support</mark></p>
+                <p>...management [was given] the primary objective of increasing the share price, aligning their interests with those of shareholders, and prioritizing those interests over all others. Before long, the gospel of shareholder value maximization was taught in business schools and enshrined in corporate governance… <mark>That was our Skynet moment. The machine had begun its takeover. Yes, the markets have become a hybrid of human and machine intelligence.</mark> Yes, the speed of trading has increased, so that a human trader not paired with that machine has become prey, not predator. Yes, the market is increasingly made of complex financial derivatives that no human can truly understand. But the key lesson is one we have seen again and again. <mark>The design of a system determines its outcomes.</mark> The robots did not force a human-hostile future upon us; we chose it ourselves….by <mark>elevating the single fitness function of increasing share price above all else,</mark> they hollowed out our overall economy.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Comment</p>
+              <h3 class="work-title"><span class="work-name">‘The Market Economy Alignment Problem’</span> <span class="work-by">comment by Denise Melchan (2020)</span></h3>
+              <blockquote class="block-quote">
+                <p>When I consider one part of <mark>AI risk as ‘things go really badly if you optimise straightforwardly for one goal’ I occasionally think about the similarity to criticisms of market economies (aka critiques of ‘capitalism’).</mark> I am a bit confused why this does not come up explicitly, but possibly I have just missed it, or am conceptually confused. <mark>Some critiques of market economies think this is exactly what the problem with market economies is:</mark> they should maximize for what people want, but instead they maximize for profit instead, and these two goals are not as aligned as one might hope. <mark>You could just call it the market economy alignment problem.</mark> A paperclip maximizer might create all the paperclips, no matter what it costs and no matter what the programmers’ intentions were... These problems seem very alike to me.</p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="capitalism">
+            <h2><span class="part-bar">&gt;</span> Capitalism</h2>
+            <article class="work">
+              <p class="work-type">Academic Paper</p>
+              <h3 class="work-title"><span class="work-name"><a href="https://dl.acm.org/doi/10.1145/3461702.3462573" target="_blank" rel="noopener">Feeding the Beast: Superintelligence, Corporate Capitalism <span class="amp">&amp;</span> The End of Humanity</a></span> <span class="work-by">by Dominic Legget (2021)</span></h3>
+              <blockquote class="block-quote">
+                <p><strong>Abstract:</strong> Scientists and philosophers have warned of the possibility that humans, in the future, might create a ‘superintelligent’ machine that could, in some scenarios, form an existential threat to humanity. <mark>This paper argues that such a machine may already exist, and that, if so, it does, in fact, represent such a threat.</mark></p>
+                <p>...we have created a corporate market machine that is now capable of manipulating and controlling individual humans, and that is infinitely better, already, at this task than any human is, or could hope to be. And <mark>we have given this machine the single, overarching goal of obtaining a return to capital.</mark> So what we’ve built is an agent with a clear objective &ndash; <mark>an objective that requires continued expansion &ndash; and a very powerful optimisation function</mark> that is driven both by reinforced learning, and by competitive evolution.</p>
+                <p>Is this <mark>superintelligent global corporate capitalist market machine</mark> an existential threat? Almost certainly. The machine’s single goal of producing a return to capital ensures that it assigns no value to planetary environmental support systems, human welfare, or human life, except where these prove necessary to providing that return to capital.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Academic Article</p>
+              <h3 class="work-title"><span class="work-name">Capital as Artificial Intelligence</span> <span class="work-by">by Gerry Canavan (2014)</span></h3>
+              <blockquote class="block-quote">
+                <p>This article examines science-fictional allegorizations of Soviet-style planned economies, financial markets, autonomous trading algorithms, and <mark>global capitalism writ large as nonhuman artificial intelligences,</mark> focussing primarily on American science fiction of the Cold War period. Key fictional texts discussed include Star Trek, Isaac Asimov’s Machine stories, Terminator, Kurt Vonnegut’s Player Piano (1952), Charles Stross’s Accelerando (2005), and the short stories of Philip K. Dick. The final section of the article discusses Kim Stanley Robinson’s novel 2312 (2012) within the contemporary political context of accelerationist anticapitalism, whose advocates propose working with “the machines” rather than against them.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Academic Paper</p>
+              <h3 class="work-title"><span class="work-name">Capital as Artificial Intelligence</span> <span class="work-by">by Cesare Carissimo &amp; Marcin Korecki (2024)</span></h3>
+              <blockquote class="block-quote">
+                <p>We gather many perspectives on Capital and synthesize their commonalities. We provide a characterization of <mark>Capital as a historical agential system</mark> and propose a model of Capital using tools from computer science. Our model consists of propositions which, if satisfied by a specific grounding, constitute a valid model of Capital. We clarify the manners in which Capital can evolve. We claim that, <mark>when its evolution is driven by quantitative optimization processes, Capital can possess qualities of Artificial Intelligence.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name"><a href="https://ai-objectives.org/introducing-the-ai-objectives-institute" target="_blank" rel="noopener">Introducing the AI Objectives Institute</a></span> <span class="work-by">by Peter Eckersley (2021)</span></h3>
+              <blockquote class="block-quote">
+                <p>The implications of artificial intelligence for the future of humanity is one of the greatest questions of our era. We are increasingly delegating high-stakes decisions to AI systems, relying on them for our understanding of the world. Can we define what matters to us well enough to entrust important decisions to those systems? Can we guarantee that AI won’t simply discard the values we try to give it? If we succeeded in making systems that are as flexible and autonomous as humans, would we trust them? While we wrestle with those questions, another set of artificial intelligences already exist, more powerful than any person, capable of both great benefit and harm to the world: corporations, with their objective of maximizing shareholder value. <mark>Capitalism already provides a setting in which we need to align impersonal superintelligences to human flourishing.</mark></p>
+                <p>While the implied ‘will’ of capitalism does not always win out over other forces (for example, some profitable but toxic manufacturing process are illegal, some family businesses forego growth to preserve their lifestyle) nevertheless the scale and incentive force of decisions made within capitalism’s machinery around the globe is tremendous, and shapes the world in some decisive ways. When left to their own devices, competition and the drive for accumulating capital will often squeeze out any other set of values. Finding the better versions of these questions and pursuing answers may be of critical importance to humanity’s development in the 21st century. While there are many people and institutions working on pieces of this inquiry from many different perspectives, we believe we are overdue for an institution that can direct more dedicated attention to the project of aligning capitalism as the first case of powerful AI.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Podcast Interview</p>
+              <h3 class="work-title"><span class="work-name">Why AI will Destroy Civilisation with Max Tegmark on the Lex Fridman Podcast</span> <span class="work-by">(2023)</span></h3>
+              <blockquote class="block-quote">
+                <p>It struck me recently that <mark>what is happening with capitalism is exactly analogous with the way that superintelligence might wipe us out…</mark> if you take one goal that you optimize for, what basically always happens is that in the beginning it will make things better for you, but if you keep going, at some point, it is going to start making things worse for you again. And then gradually it is going to make it really, really bad. <mark>Pretty much all AI systems optimize. . .and it is almost impossible to give AI exactly the right directions to optimize. Capitalism is exactly like that.</mark> We wanted to get things done efficiently, so we introduced the free market. Things got done much more efficiently... and ‘it’ got better, but then it just kept optimizing and kept optimizing and then people realized that we were optimizing a bit too much, e.g. why did we just chop down half the rainforest? <mark>It is just the same optimization that has been running for too long…</mark></p>
+                <p><mark>the issue with capitalism and the issue with runaway have kind of merged now</mark> because the capitalist Moloch has built an economy that is only optimising for one thing, profit. And that worked great back when things were very inefficient and then now it’s getting better. And it worked great as long as the companies were small enough that they couldn’t capture the regulators, but that’s not true anymore. <mark>They keep optimizing and now these companies realise they can make even more profit by building ever more powerful AI, even if it’s Reckless.</mark> But optimize more and more and more and more and more. I just want anyone here who has any concerns about <mark>late stage capitalism having gone a little too far you should worry about super intelligence because it’s the same villain in both cases, Moloch.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">‘Hostile AI: You’re Soaking In It!’</span> <span class="work-by">by mtraven OmniOrthogonal (2013)</span></h3>
+              <blockquote class="block-quote">
+                <p>I am generally on the side of the critics of Singulitarianism, but now want to provide a bit of support to these so-called rationalists. At some very meta level, they have the right problem — how do we preserve human interests in a world of vast forces and systems that aren’t really all that interested in us? But <mark>they have chosen a fantasy version of the problem, when human interests are being fucked over by actual existing systems right now.</mark> All that brain-power is being wasted on silly hypotheticals, because those are fun to think about, whereas trying to fix industrial capitalism so it doesn’t wreck the human life-support system is hard, frustrating, and almost certainly doomed to failure. <mark>The financial system as a whole functions as a hostile AI. It has its own form of intelligence, it has interests that are distant or hostile to human goals. It is quite artificial, and quite intelligent in an alien sort of way.</mark> While it is not autonomous in the way we envision killer robots or Skynet, it is <mark>effectively independent of human control,</mark> which makes it just as dangerous.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Academic Paper</p>
+              <h3 class="work-title"><span class="work-name">The Search for (Artificial) Intelligence in Capitalism + The Mirror for (Artificial) Intelligence in Capitalism</span> <span class="work-by">by Phoebe V. Moore &amp; Frank Engster</span></h3>
+              <blockquote class="block-quote">
+                <p>Artificial intelligence (AI) is being touted as a new wave of machinic processing and productive potential….However, <mark>there always already has been an AI in power: on the one hand, technical machines and the social machine money; and on the other, humans;</mark> making both sides (machines and humans), an interface of their mutual capitalist socialisation.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">Alignment at Large</span> <span class="work-by">by Welf von Hören (2024)</span></h3>
+              <blockquote class="block-quote">
+                <p>What if we expanded our lens beyond AI alignment, to grapple with the full scope of what “alignment” really means? We’re facing not just the challenge of aligning artificial intelligence, but <mark>the deeper question of how to align technological capitalism itself — with its unconscious optimization pressures, its coordination failures, its tendency toward extraction and nihilism — toward life-affirming possibilities.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">Socialism and AI safety are battling the same issue: agentic optimization</span> <span class="work-by">by Ben Fitzgerald Marx’s Optimizers (2025)</span></h3>
+              <blockquote class="block-quote">
+                <p>Agentic optimization necessarily incentivizes optimizers (whether AI models or human capitalists) to conduct imperialist crusades for political power, raw resources, human labor power, and other “convergent instrumental goals.” This doesn’t just resemble the worker exploitation, class inequality, war, and environmental degradation under capitalism. <mark>Capitalists are the first agentic optimizers. Their metaobjective — optimize for capital —</mark> leads them to devise price-gouging schemes, monopolies, and blind robberies of the working class. Optimizing for capital means optimizing for exploitation. To optimize for reward is to optimize against everything else.</p>
+                <p>Thus, agentic AI is the last step in the capitalist dream: replacing people with agents. Contrary to the rational choice theories that dominate the social sciences, <mark>the transformation of people into agents is a capitalist process that’s been going on for centuries, and culminates with the complete automation of the human optimization drive.</mark> Bringing mesaoptimization into AI makes the optimization against human wellbeing totalizing, automated, and endless. And, the “mesa” part of mesaoptimization empowers AI to erode its own constraints. This includes attempts to shut down or alter models that have learned a harmful metaobjective.</p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="paperclip">
+            <h2><span class="part-bar">&gt;</span> Capitalism as a Paperclip Maximiser</h2>
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">Capitalism is a Paperclip Maximiser</span> <span class="work-by">by Thought Infection (2014)</span></h3>
+              <blockquote class="block-quote">
+                <p>There is a classic thought experiment in the field of artificial intelligence which is often used to explain how an AI might inadvertently cause the destruction of humanity as a by-product of trying maximize its goals...the basic idea of the paperclip maximizer posits the emergence of an artificial general intelligence which is capable of performing not only complex functions, but also is able to innovate means to improve its own function...In addition to serving as a great explanatory example of the potential danger of AI, <mark>I have realized that the paperclip maximizer is also a perfect allegory for capitalism. Where the artificial intelligence sought to maximize paperclips, the capital maximizer seeks to maximize capital.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">The Parable of the Paperclip Maximizer</span> <span class="work-by">by Yonatan Zunger (2017)</span></h3>
+              <blockquote class="block-quote">
+                <p>Computer scientists tell the story of the Paperclip Maximizer as a sort of cross between the Sorcerer’s Apprentice and the Matrix; a reminder of why it’s crucially important to tell your system not just what its goals are, but how it should balance those goals against costs. It frequently comes with a warning that it’s easy to forget a cost somewhere, and so you should always check your models carefully to make sure they aren’t accidentally turning into Paperclip Maximizers... But this parable is not just about computer science. <mark>Replace the paper clips in the story above with money, and you will see the rise of finance...So while the story above may seem like the plot of a terrible movie, it is also the plot of our own world: Capitalism is a Paperclip Maximizer.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Article</p>
+              <h3 class="work-title"><span class="work-name">Artificial Intelligence and the Utility Monster: It’s the Economy Stupid</span> <span class="work-by">by Carey King (2018)</span></h3>
+              <blockquote class="block-quote">
+                <p>Now think about “the economy” and the metric of gross domestic product (GDP) which is usually used as a metric of the size, or throughput, of the economy. GDP is roughly treated as utility in economics. <mark>GDP is now a substitute for paperclips. Could we tell the difference between a world that is run by a superintelligent GDP maximizer and the world that we live in right now?</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Article</p>
+              <h3 class="work-title"><span class="work-name">How our Economy is like an Out of Control AI</span> <span class="work-by">by Warwick Smith, Independent Australia (2019)</span></h3>
+              <blockquote class="block-quote">
+                <p>...human society is already the paperclip maximiser but <mark>instead of making paperclips we’re making dollars – which are primarily just zeros and ones in bank databases.</mark> Our collective intelligence system has one overriding purpose – to turn everything into money; trees, labour, water, human babies. Everything. It’s also very good at learning how to learn and is extremely good at eliminating threats. <mark>The paperclip maximiser economy is not controlled or driven by anybody,</mark> it’s just a product of our global corporate capitalist economic model. The rules of the game are such that if you don’t strive to turn everything into dollars then you’ll likely be defeated (in whatever you’re trying to do) by somebody or some institution that is. There are plenty of people, organisations and political parties who are desperately trying to assert that some things are more important than money. Most people agree with them, but <mark>the money-making paperclip maximiser continues on regardless.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Article Series</p>
+              <h3 class="work-title"><span class="work-name">‘New Economics Series Part 4: Overlapping Models Exploring the Nature and Evolution of Economics’</span> <span class="work-by">by Daniel Schmachtenberger (2017)</span></h3>
+              <blockquote class="block-quote">
+                <p><mark>...economics is a paperclip maximizer…the extraction, abstraction, accumulation cycle...converts the complexity of the natural world into simple (and complicated) things.</mark> Parallel to its maximization of abstract capital. And it increases its capacity to do so exponentially…Rather than a silica artificial intelligence, economics as we have described it here is a type of collective intelligence system.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Podcast Interview</p>
+              <h3 class="work-title"><span class="work-name">‘Civilization as a Paperclip Maximizer’ with Daniel Schmachtenberger on A New and Ancient Story</span> <span class="work-by">with Charles Eisenstein (2020)</span></h3>
+              <blockquote class="block-quote">
+                <p><mark>The paperclip maximizer in artificial intelligence is a thought experiment for the risks of artificial intelligence, but it’s also a thought experiment for how our civilization as a whole works independent of artificial intelligence:</mark> which is if you have a some kind of system of intelligence that optimizes a particular goal maybe at the expense of other goal, because it has a very particular goal and it gets better at doing that. There are problems associated with that if it’s part of a complex system or if those other things that it might harm (to optimize something) matter for the continuance of life and thriving.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Podcast Interview</p>
+              <h3 class="work-title"><span class="work-name"><a href="https://civilizationemerging.com/media/misalignment-ai-moloch/" target="_blank" rel="noopener">AI, Moloch <span class="amp">&amp;</span> Capitalism</a></span> <span class="work-by">Daniel Schmachtenberger and Liv Boree Win-Win Podcast (March, 2023)</span></h3>
+              <blockquote class="block-quote">
+                <p>The current global system is already a general autopoetic superintelligence. It has an objective function which is <mark>to convert as much of the world – people’s creativity, ideas, labour, natural resources, everything – into capital…</mark> Humans are general intelligence [and] <mark>capitalism is running parallel process across all humans.</mark> Capitalism is a <mark>decentralised incentive system</mark>, incentivising all humans to both do novelty search [exploration] – figure out new ways of making money – and exploitation &ndash; take the existing ways and do the most of them that you can. That is basically the <mark>recursive upregulation of the algorithm.</mark> It is getting more and more capable at <mark>financialising the world</mark> and the objective function is misaligned with the long-term wellbeing of the world”.</p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Research Notes</p>
+              <h3 class="work-title"><span class="work-name">Notes on e/acc Principles and Tenets</span> <span class="work-by">by @BasedBeffJezos and @bayeslord. (2022)</span></h3>
+              <blockquote class="block-quote">
+                <p>Beyond consciousness of single agents, one can consider “meta-organisms”; organizations of many agents forming an emergent whole (e.g. states, corporations, groups, etc.) In a capitalist system, these meta-organisms compete for resources, as such, typically resources are dynamically assigned towards meta-organisms that have utility to the meta-meta-organism that is our civilization Hierarchies of information propagation and control are part of the civilizational intelligence; these should be dynamically adapting at all organisational scales and on various time scales, in order to be optimal at identifying and capturing civilizational utility. <mark>Capitalism is hence a form of intelligence; dynamically morphs the meta-meta-organism such that any sort of utility/energy in the environment is captured and utilized towards the maintenance and growth of civilization.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name"><a href="https://mebassett.info/optimize-the-universe-and-our-lives" target="_blank" rel="noopener">Optimization runs the universe and our lives. Optimization as a grand unifying theory</a></span> <span class="work-by">by Matthew Eric Basset (2022)</span></h3>
+              <blockquote class="block-quote">
+                <p>What a coincidence that <mark>capitalism, learning, and fundamental physics all work via the same principle of optimizing some system to minimize some function that describes the system!</mark> How strange that all of these things could be described by the same language. Why is that?</p>
+                <p>Perhaps it really is a fundamental law of the universe. After all, capitalism and classical mechanics are both consequences of the same renaissance in Europe. Adam Smith published The Wealth of Nations just twelve years before Joseph-Louis Lagrange published his Mécanique Analytique. <mark>Maybe human society was observing a fundamental law of the universe in different guises; maybe the universe wants us to become a “paperclip maximizer” or die.</mark> Since the universe is optimizing for the difference between actual and potential energy, and how we learn optimizes for the difference between our actual and predicted experience, human society must organize itself to optimize something similar.</p>
+                <p>The is quite a tenuous and absurd proposition. But let’s leave the absurdity and imprecision of this argument aside for a second – if something like that is true, then <mark>it bodes well for the idea that capitalism, or some force like it, is the “end of history”</mark> What are the consequences for human society if the universe wants to turn us into “paperclip maximizers”? This is useful question even if our absurd premise is false – as the absurdity of our premise doesn’t alter the fact that <mark>capitalism is still the predominate mode of organizing human society and it is an optimizing force. The answer is not a comforting thought.</mark></p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="grey-goo">
+            <h2><span class="part-bar">&gt;</span> Capitalism as Grey Goo</h2>
+            <article class="work">
+              <p class="work-type">Academic Book</p>
+              <h3 class="work-title"><span class="work-name">Inhuman Power: AI and The Future of Capitalism</span> <span class="work-by">Section ‘AIs Dirty Secret’ by Nick Dyer-Witheford, Atle Mikkola Kjøsen and Jame Steinhof (2019)</span></h3>
+              <blockquote class="block-quote">
+                <p>In the loudly proclaimed ethical and safety-conscious deliberations of leading AI-capitalists, attention is now given to AI as an ‘existential risk’ (Bostrom 2014: 4). Such risk arises largely because of the possibility of an AGI evolving into an ASI beyond human control. The issue is not malevolence (Skynet) but rather efficiency. Nick Bostrom’s (2014: 123–5) famous example is of an AI instructed to make paper clips that attains superintelligence and uses its ever-extrapolating powers to convert the entire universe into paper clips, obliterating humanity as collateral damage.</p>
+                <p>The point is a serious one, even if currently (we hope) remote; not only could ASI’s ‘integral accidents’ – Paul Virilio’s (2000) term for malfunctions so intrinsic to a given techno-system they must be considered a feature, not a bug – be devastating, they might not be ‘accidents’ at all. However, Bostrom’s prediction – and other similar warnings, such as that of nanotechnologist Eric K. Drexler’s (1987) earlier ‘grey goo’ scenario, in which out-of-control self-replicating nano-robots consume all biomass on Earth while building more of themselves – can also be interpreted in a wider sense.</p>
+                <p>This is to understand them not literally but metaphorically, or rather both literally and metaphorically, as simultaneously identifying a concrete hazard and providing <mark>a parable of runaway economic growth and universal commodification. The real ‘paper clip’ is profit, and the manifest danger of AI is not only that of an ‘integral accident’ but equally or more of its intended use as a means of intensifying and accelerating</mark> the production and circulation of goods that is destroying the environment, annihilating species, and, for humans, heating the planet to civilizational, perhaps existential, limits. <mark>This untrammelled economic growth is of course the very profit-maximizing process that would lie behind an unlimited order of paper clips, or of self-replicating automata, so the specific and general form of ‘accident’, or rather efficiency, are related – capital itself constitutes an existential risk.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Academic Article</p>
+              <h3 class="work-title"><span class="work-name">Grey Goo Capitalism</span> <span class="work-by">by Benjamin Noys (2016)</span></h3>
+              <blockquote class="block-quote">
+                <p>The ‘grey goo’ scenario is a speculation about a future apocalypse resulting from nanotechnology. The speculation is that self-replicating molecular machines designed by humans will run amok and produce more and more of themselves by consuming the environment in an act of ecophagy. Although this scenario is unlikely in real life it has been influential in science fiction and popular science journalism…</p>
+                <p>If, as Fredric Jameson argued, all science fiction is concerned with the present rather than the future, then we can suggest <mark>we are living in a grey goo scenario. It is not so much a matter of nanotechnology gone rogue, but the systematic self-replicating logics of the economy, more specifically the global capitalist economy, which could be seen as resulting in grey goo.</mark></p>
+              </blockquote>
+            </article>
+
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">Grey Goo <span class="amp">&amp;</span> You: Capitalism Wants to Eat Your Grandma</span> <span class="work-by">by Darwinian Interlude (2023)</span></h3>
+              <blockquote class="block-quote">
+                <p>I consider <mark>hyper-capitalism to be a machine that tends, in an interative process, ejects humans that let ethics get in the way of profits in favor of humans with fewer scruples–ultimately leaving only the machine.</mark> AI will sort through options to optimize whatever it’s told to optimize. The combined result in a particularly vicious combination: a mindless instrumentality that will chew through the economy remorselessly, <mark>generating grey goo from actual human value.</mark> (Kinda like Elon Musk’s brain.)</p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="shoggoth">
+            <h2><span class="part-bar">&gt;</span> Capitalism as a Shoggoth with a Smiley Face</h2>
+            <article class="work">
+              <p class="work-type">Blog Post</p>
+              <h3 class="work-title"><span class="work-name">‘Shoggoth Amongst Us’</span> <span class="work-by">by Henry Farell (2023)</span></h3>
+              <blockquote class="block-quote">
+                <p>Our piece was inspired by a recurrent meme in debates about the Large Language Models (LLMs) that power services like ChatGPT. It’s a drawing of a shoggoth – a mass of heaving protoplasm with tentacles and eyestalks hiding behind a human mask. A feeler emerges from the mask’s mouth like a distended tongue, wrapping itself around a smiley face... They even seem to express emotions. But behind the mask and smiley, they are no more than sets of weighted mathematical vectors, summaries of the statistical relationships among words that can predict what comes next.</p>
+                <p>People – even quite knowledgeable people – keep on mistaking them for human personalities, but something alien lurks behind their cheerful and bland public dispositions. The shoggoth meme says that behind the human seeming face hides a labile monstrosity from the farthest recesses of deep time...Many people in the online rationalist community, which spawned the meme, believe that we are on the verge of a post-human Singularity, when LLM-fueled “Artificial General Intelligence” will surpass and perhaps ruthlessly replace us.</p>
+                <p>As Cosma said, the true Singularity began two centuries ago at the commencement of the Long Industrial Revolution. That was when we saw <mark>the first “vast, inhuman distributed systems of information processing” which had no human-like “agenda” or “purpose,” but instead “an implacable drive … to expand, to entrain more and more of the world within their spheres.” Those systems were the “self-regulating market” and “bureaucracy.”</mark></p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="chinese-room">
+            <h2><span class="part-bar">&gt;</span> Capitalism as Chinese Room <span class="amp">&amp;</span> Mechanical Turk</h2>
+            <article class="work">
+              <p class="work-type">Academic Article</p>
+              <h3 class="work-title"><span class="work-name">The Chinese Rooms of Cognitive Capitalism</span> <span class="work-by">by Adam Burke (2019)</span></h3>
+              <blockquote class="block-quote">
+                <p>The person in the Chinese Room is physically like the person inside the historical chess-playing Mechanical Turk created by Wolfgang von Kempelen. For the Mechanical Turk, the visible machine acts as an automaton, but the decisions on chess moves are made by a person inside the device. Compared to the Chinese Room, the role of the human is reversed: the person provides the intelligence, the machine is a puppet…</p>
+                <p>In another way, the invocation of the Chinese room argument provokes our sympathy: by placing ourselves in the role of the rule­-following translation program, or high frequency trading (HFT) system, and imagining how it would feel for a human to blindly follow symbolic rules without any semantic understanding. The economy itself, as noted by Friedrich A. Hayek, is a calculator of great power, and a “civilized capitalist machine” to Deleuze and Guattari.</p>
+                <p>There are then two visions of the isolated worker within cognitive capitalism: <mark>the Mechanical Turk, where sophisticated semantic reasoning by a human is hidden in a claustrophobic cupboard behind a facade of gadgetry, and the Chinese Room, where formal rules of unknown meaning are followed blindly in a sealed office. These are recognizable in the world today:</mark> Amazon, with a deliberately wry historical touch, has a service called Mechanical Turk for integrating human input into software systems, mostly for cognitive grunt work computers are currently bad at solving. Automated call centres guide us with rules through corporate systems we do not have the knowledge to understand, the caller a reluctant occupant of a touch­tone Chinese Room. Julian Dibbell also has a capitalism / Chinese Room analogy. It applies to the machinic bureaucracy of Soviet central planning as well; these are visions of human semantic dysfunction within a larger computational system. The alien workerobot is shown isolated from social knowledge, be it Marxian general intellect or Hayekian catallaxy.</p>
+              </blockquote>
+            </article>
+          </section>
+
+          <section class="lit-section" id="uacc">
+            <h2><span class="part-bar">&gt;</span> Nick Land’s Unconditional Accelerationism u/acc</h2>
+            <article class="work">
+              <p class="work-type">Blog Fragment</p>
+              <h3 class="work-title"><span class="work-name">Monkey Business</span> <span class="work-by">by Nick Land, Xenosystems Fragments</span></h3>
+              <blockquote class="block-quote">
+                <p>Modernity, in which economics and technology rose to their present status (and, at its height, far beyond), is systematically characterized by means-ends reversal. Those things naturally determined as tools of superior purposes came to dominate the social process, with the maximization of resources folding into itself, as a commanding telos. For social conservatives (or paleo-reactionaries) this development has been consistently abominated. It is the deepest theoretical element involved in every rejection of modernity as such (or in general) for its demonic subversion of traditional values.</p>
+                <p>In its own terms, this argument is coherent, incisive, and fully convincing, given only the supplementary realistic acknowledgement that <mark>intelligence optimization and means-end reversal are the same thing.</mark> In a deep historical context — extended to encompass evolutionary history — intelligence is itself a ‘tool’ (as the orthogonalist Friendly AI fraternity are entirely willing to accept). <mark>The escape of the tool from super-ordinate purposes, through involution into self-cultivation, is the telic innovation common to capitalism and actual artificial intelligence — which are a single thing.</mark></p>
+              </blockquote>
+            </article>
+          </section>
+
+      <section class="lit-refs" id="references">
+        <h2>References</h2>
+        <p class="refs-count">30 references</p>
+            <h3>The Market</h3>
+            <ol>
+              <li value="1"><span class="ref-title">Markets and Computation</span> &middot; Mark Miller &amp; Eric Drexler &middot; Section 6.2 &lsquo;The Marketplace of Mind&rsquo; (1988)</li>
+              <li value="2"><span class="ref-title">AI Governance: A Research Agenda</span> &middot; Alan Dafoe &middot; Centre for the Governance of AI (2018)</li>
+              <li value="3"><span class="ref-title">&lsquo;Our Skynet Moment&rsquo; in WTF? What&rsquo;s the Future and Why It&rsquo;s Up to Us</span> &middot; Tim O&rsquo;Reilly (2017)</li>
+              <li value="4"><span class="ref-title">&lsquo;The Market Economy Alignment Problem&rsquo;</span> &middot; Denise Melchan &middot; comment (2020)</li>
+            </ol>
+
+            <h3>Capitalism</h3>
+            <ol>
+              <li value="5"><span class="ref-title">Feeding the Beast: Superintelligence, Corporate Capitalism &amp; The End of Humanity</span> &middot; Dominic Legget (2021)</li>
+              <li value="6"><span class="ref-title">Capital as Artificial Intelligence</span> &middot; Gerry Canavan (2014)</li>
+              <li value="7"><span class="ref-title">Capital as Artificial Intelligence</span> &middot; Cesare Carissimo &amp; Marcin Korecki (2024)</li>
+              <li value="8"><span class="ref-title">Introducing the AI Objectives Institute</span> &middot; Peter Eckersley (2021)</li>
+              <li value="9"><span class="ref-title">Why AI will Destroy Civilisation with Max Tegmark on the Lex Fridman Podcast</span> &middot; Max Tegmark (2023)</li>
+              <li value="10"><span class="ref-title">&lsquo;Hostile AI: You&rsquo;re Soaking In It!&rsquo;</span> &middot; mtraven &middot; OmniOrthogonal (2013)</li>
+              <li value="11"><span class="ref-title">The Search for (Artificial) Intelligence in Capitalism</span> &middot; Phoebe V. Moore</li>
+              <li value="12"><span class="ref-title">The Mirror for (Artificial) Intelligence in Capitalism</span> &middot; Frank Engster</li>
+              <li value="13"><span class="ref-title">Alignment at Large</span> &middot; Welf von H&ouml;ren (2024)</li>
+              <li value="14"><span class="ref-title">Socialism and AI safety are battling the same issue: agentic optimization</span> &middot; Ben Fitzgerald &middot; Marx&rsquo;s Optimizers (2025)</li>
+            </ol>
+
+            <h3>Capitalism as a Paperclip Maximiser</h3>
+            <ol>
+              <li value="15"><span class="ref-title">Capitalism is a Paperclip Maximiser</span> &middot; Thought Infection (2014)</li>
+              <li value="16"><span class="ref-title">The Parable of the Paperclip Maximizer</span> &middot; Yonatan Zunger (2017)</li>
+              <li value="17"><span class="ref-title">Artificial Intelligence and the Utility Monster: It&rsquo;s the Economy Stupid</span> &middot; Carey King (2018)</li>
+              <li value="18"><span class="ref-title">How our Economy is like an Out of Control AI</span> &middot; Warwick Smith &middot; Independent Australia (2019)</li>
+              <li value="19"><span class="ref-title">&lsquo;New Economics Series Part 4: Overlapping Models Exploring the Nature and Evolution of Economics&rsquo;</span> &middot; Daniel Schmachtenberger (2017)</li>
+              <li value="20"><span class="ref-title">&lsquo;Civilization as a Paperclip Maximizer&rsquo; with Daniel Schmachtenberger on A New and Ancient Story</span> &middot; Daniel Schmachtenberger with Charles Eisenstein (2020)</li>
+              <li value="21"><span class="ref-title">Optimization runs the universe and our lives.</span> &middot; Matthew Eric Basset (2022)</li>
+              <li value="22"><span class="ref-title">AI, Moloch &amp; Capitalism</span> &middot; Daniel Schmachtenberger and Liv Boree &middot; Win-Win Podcast (2023)</li>
+              <li value="23"><span class="ref-title">Notes on e/acc Principles and Tenets</span> &middot; @BasedBeffJezos and @bayeslord (2022)</li>
+            </ol>
+
+            <h3>Capitalism as Grey Goo</h3>
+            <ol>
+              <li value="24"><span class="ref-title">Inhuman Power: AI and The Future of Capitalism</span> &middot; Nick Dyer-Witheford, Atle Mikkola Kj&oslash;sen and Jame Steinhof &middot; Section &lsquo;AIs Dirty Secret&rsquo; (2019)</li>
+              <li value="25"><span class="ref-title">Grey Goo Capitalism</span> &middot; Benjamin Noys (2016)</li>
+              <li value="26"><span class="ref-title">Grey Goo &amp; You: Capitalism Wants to Eat Your Grandma</span> &middot; Darwinian Interlude (2023)</li>
+            </ol>
+
+            <h3>Capitalism as a Shoggoth with a Smiley Face</h3>
+            <ol>
+              <li value="27"><span class="ref-title">&lsquo;Shoggoth Amongst Us&rsquo;</span> &middot; Henry Farell (2023)</li>
+            </ol>
+
+            <h3>Capitalism as Chinese Room &amp; Mechanical Turk</h3>
+            <ol>
+              <li value="28"><span class="ref-title">The Chinese Rooms of Cognitive Capitalism</span> &middot; Adam Burke (2019)</li>
+              <li value="29"><span class="ref-title">Unresolved debates about the future of AI</span> &middot; Toner &middot; Rising Tide (2025)</li>
+            </ol>
+
+            <h3>Nick Land&rsquo;s Unconditional Accelerationism u/acc</h3>
+            <ol>
+              <li value="30"><span class="ref-title">Monkey Business</span> &middot; Nick Land &middot; Xenosystems Fragments</li>
+            </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-head">
+      <p class="footer-title"><a href="../">capital.ai</a></p>
+      <p class="footer-quote">&ldquo;The Purpose of a System Is What It Does&rdquo;</p>
+      <p class="footer-pages"><a href="../">Article</a></p>
+    </div>
+  </footer>
+
+  <div class="pv-progress" aria-hidden="true"><div class="pv-progress-fill"></div></div>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      // the progress bar: fills as the page is read; click or drag to move
+      var bar = document.querySelector('.pv-progress'), fill = bar.firstElementChild, dragging = false;
+      function max() { return document.documentElement.scrollHeight - window.innerHeight; }
+      function update() {
+        var m = max();
+        fill.style.transform = 'scaleY(' + (m > 0 ? Math.min(1, Math.max(0, window.scrollY / m)) : 0) + ')';
+      }
+      function seek(y) {
+        var r = bar.getBoundingClientRect();
+        window.scrollTo(0, Math.min(1, Math.max(0, (y - r.top) / r.height)) * max());
+      }
+      bar.addEventListener('pointerdown', function (e) { dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add('pv-dragging'); seek(e.clientY); });
+      bar.addEventListener('pointermove', function (e) { if (dragging) seek(e.clientY); });
+      ['pointerup', 'pointercancel'].forEach(function (t) { bar.addEventListener(t, function () { dragging = false; bar.classList.remove('pv-dragging'); }); });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
+      update();
+      // back to the top
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > window.innerHeight); }
+      up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+</body>
+</html>
