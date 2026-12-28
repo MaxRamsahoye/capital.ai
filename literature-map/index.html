@@ -101,6 +101,86 @@
       text-decoration: none;
     }
 
+    /* the light/dark toggle in the top-right corner, as on the article */
+    .left-controls {
+      position: absolute;
+      top: 36px;
+      right: 40px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .theme-toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible,
+    .theme-toggle.key-hover {
+      color: var(--canvas-ink);
+      outline: none;
+    }
+
+    .theme-toggle svg {
+      display: none;
+      width: 18px;
+      height: 18px;
+    }
+
+    /* the sun in the light theme, the moon in the dark */
+    .theme-toggle .icon-sun,
+    html[data-theme="dark"] .theme-toggle .icon-moon {
+      display: block;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    .ctl-note {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 50%;
+      transform: translate(50%, -4px);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--canvas-ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .ctl-note kbd {
+      margin-left: 4px;
+      padding: 0 4px;
+      border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 11px;
+    }
+
+    .theme-toggle:hover .ctl-note,
+    .theme-toggle:focus-visible .ctl-note {
+      opacity: 1;
+      transform: translate(50%, 0);
+    }
+
+    @media (max-width: 600px) {
+      .left-controls { top: 27px; right: 24px; }
+    }
+
     /* the pages, centred along the top, as on the other sites */
     .top-nav {
       position: absolute;
@@ -753,6 +833,25 @@
 </head>
 <body>
   <a class="site-title" href="../">The<br>Capital-AI</a>
+  <div class="left-controls">
+    <button class="theme-toggle" type="button" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.5"/>
+        <line x1="12" y1="2" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="5" y2="12"/>
+        <line x1="19" y1="12" x2="22" y2="12"/>
+        <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+        <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+        <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+        <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+      </svg>
+      <span class="ctl-note" aria-hidden="true">Theme <kbd>T</kbd></span>
+    </button>
+  </div>
   <nav class="top-nav" aria-label="Pages">
     <a href="../">Article</a>
     <a href="./" aria-current="page">Literature Map</a>
@@ -1150,6 +1249,46 @@
     </svg>
   </button>
   <script>
+    // the light/dark toggle: the article's own (its choice is shared, under
+    // capitalai.theme, so a theme picked on either page holds on both)
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+      var systemDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+      function sys() { return systemDark && systemDark.matches ? 'dark' : 'light'; }
+      function current() {
+        var t; try { t = localStorage.getItem('capitalai.theme'); } catch (e) {}
+        return t === 'light' || t === 'dark' ? t : sys();
+      }
+      function setFavicons(dark) {
+        var x = dark ? 'dark' : 'light';
+        document.getElementById('favicon-ico').href = '../favicon/favicon-' + x + '.ico?v=c';
+        document.getElementById('favicon-32').href = '../favicon/favicon-32-' + x + '.png?v=c';
+        document.getElementById('favicon-192').href = '../favicon/favicon-192-' + x + '.png?v=c';
+        document.getElementById('favicon-apple').href = '../favicon/apple-touch-icon-' + x + '.png?v=c';
+      }
+      function apply(t, fromSystem) {
+        if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+        setFavicons(t === 'dark');
+        if (!fromSystem) try { localStorage.setItem('capitalai.theme', t); localStorage.setItem('capitalai.themeSystem', sys()); } catch (e) {}
+      }
+      setFavicons(root.getAttribute('data-theme') === 'dark');
+      btn.addEventListener('click', function () { apply(current() === 'dark' ? 'light' : 'dark'); });
+      // a change of the system setting wins over a theme chosen here
+      if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
+        try { localStorage.removeItem('capitalai.theme'); } catch (e) {}
+        apply(sys(), true);
+      });
+      // t switches it too, as on the article
+      document.addEventListener('keydown', function (e) {
+        if ((e.key !== 't' && e.key !== 'T') || e.metaKey || e.ctrlKey || e.altKey) return;
+        var el = document.activeElement, tag = el && el.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (el && el.isContentEditable)) return;
+        btn.classList.add('key-hover');
+        setTimeout(function () { btn.classList.remove('key-hover'); }, 300);
+        btn.click();
+      });
+    })();
+
     (function () {
       var bar = document.querySelector('.pv-progress'), fill = bar.firstElementChild, dragging = false;
       var ring = document.querySelector('.progress-ring-fill'), RING = 2 * Math.PI * 13;
