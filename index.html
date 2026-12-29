@@ -51,7 +51,7 @@
         // the band colour (b): black by default, or silver grey, midnight green, sepia or midnight blue
         var band = localStorage.getItem('capitalai.bandColour') || 'black';
         if (band === 'purple') band = 'green';  // the default band was purple before it was green
-        if (band === 'silver' || band === 'green' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+        if (band !== 'black' && band !== 'white') band = 'black'; document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('capitalai.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
@@ -2627,6 +2627,14 @@
 
 
   </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
+    }
+  </style>
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -3857,14 +3865,14 @@
       });
 
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
-      var BANDS = ['black', 'silver', 'green', '', 'midnight'];  // '' is light sepia; black is the default
+      var BANDS = ['black', 'white'];  // black is the default; then white
 
       function cycleBand() {
         var current = BANDS.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
         var next = BANDS[(BANDS.indexOf(current) + 1) % BANDS.length];
         BANDS.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
         if (next) root.classList.add('band-' + next);
-        try { localStorage.setItem('capitalai.bandColour', next || 'sepia'); } catch (err) {}
+        try { localStorage.setItem('capitalai.bandColour', next); } catch (err) {}
       }
 
       function toggleColour() {
