@@ -1021,6 +1021,14 @@
     }
 
 
+  
+    /* page changes: as on the rest of the site, the old page lifts away as the new one rises in */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: vt-page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+    ::view-transition-new(root) { animation: vt-page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+    @keyframes vt-page-out { to { opacity: 0; transform: translateY(-10px); } }
+    @keyframes vt-page-in { from { opacity: 0; transform: translateY(16px); } }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   </style>
 </head>
 <body>
