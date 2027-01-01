@@ -1095,12 +1095,15 @@
     .back-arrow:hover, .back-arrow.key-hover { color: var(--muted); }
     .back-arrow svg { width: 20px; height: 15px; }
 
-    /* the site's name top right, as on the papers' other pages, with the theme toggle beside it */
+    /* the site's name top right, as on the papers' other pages; the theme
+       toggle top left, to the right of the back arrow */
     .left-controls { top: 24px; }
     .left-controls .site-title { position: static; text-align: right; }
+    body > .theme-toggle { position: absolute; z-index: 50; top: 32px; left: 84px; }
     @media (max-width: 760px) {
       .back-arrow { top: 28px; left: 24px; }
       .left-controls { top: 20px; }
+      body > .theme-toggle { top: 27px; left: 68px; }
     }
   </style>
   <script>
@@ -1133,24 +1136,24 @@
       <path d="M10,10.5 L5,6"/>
     </svg>
   </a>
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="2" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+      <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+      <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+    <span class="ctl-note" aria-hidden="true">Theme <kbd>T</kbd></span>
+  </button>
   <div class="left-controls">
-    <button class="theme-toggle" type="button" aria-label="Toggle theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <circle cx="12" cy="12" r="4.5"/>
-        <line x1="12" y1="2" x2="12" y2="5"/>
-        <line x1="12" y1="19" x2="12" y2="22"/>
-        <line x1="2" y1="12" x2="5" y2="12"/>
-        <line x1="19" y1="12" x2="22" y2="12"/>
-        <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
-        <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
-        <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
-        <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
-      </svg>
-      <span class="ctl-note" aria-hidden="true">Theme <kbd>T</kbd></span>
-    </button>
     <a class="site-title" href="../">The<br>Capital-AI</a>
   </div>
   <nav class="top-nav" aria-label="Pages">
