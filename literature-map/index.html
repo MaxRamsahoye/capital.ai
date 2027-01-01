@@ -17,6 +17,20 @@
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     } catch (e) {}
   </script>
+  <script>
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('./', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+
+    } catch (e) {}
+  </script>
   <title>Literature Map &mdash; The Capital-AI</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Capital-AI">
@@ -843,6 +857,24 @@
       /* the footer (after themetacrisis.global): one slim bar, the
        site's name on the left, the project from the article's text column,
        and a hamburger on the right that opens the pages */
+    /* as on the article: the bar spans the central text column (760px, narrower
+       as the window closes in, 660px at 1180px and below) */
+    .site-footer {
+      --text-column: min(760px, 100vw - 480px);
+    }
+    @media (max-width: 1180px) {
+      .site-footer {
+        --text-column: 660px;
+      }
+    }
+    .site-footer .footer-bar .footer-author {
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.6;
+    }
+    .site-footer .footer-bar .footer-title {
+      font-size: var(--footer-title-size);
+    }
+
     .site-footer[data-design="slim"] {
       padding: 28px 40px;
     }
@@ -1022,15 +1054,85 @@
 
 
   
-    /* page changes: as on the rest of the site, the old page and the new one crossfade */
-    @view-transition { navigation: auto; }
+    /* page changes, as on the article: the page eases out, then the next one eases in */
+    body { transition: background-color 0.25s ease, opacity 0.2s cubic-bezier(0.45, 0, 0.55, 1); }
+    body.page-leaving {
+      opacity: 0;
+    }
+
+    html.page-entering body {
+      animation: page-in 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+    }
+
+    /* where the browser crossfades between pages itself, the old page stays put
+       while it leaves (its sounds still fade), so there is no blank flash */
+    @view-transition {
+      navigation: auto;
+    }
+
+    html.vt body.page-leaving:not(.reloading) {
+      opacity: 1;
+    }
+
+    /* the old page and the new one crossfade, with no movement */
     ::view-transition-old(root),
     ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+    @keyframes page-in {
+      from { opacity: 0; }
+    }
+
+    /* the back arrow, top left, as on the papers' other pages */
+    .back-arrow {
+      position: absolute;
+      z-index: 10;
+      top: 33px;
+      left: 40px;
+      display: flex;
+      color: var(--canvas-ink);
+    }
+    .back-arrow:hover, .back-arrow.key-hover { color: var(--muted); }
+    .back-arrow svg { width: 20px; height: 15px; }
+
+    /* the site's name top right, as on the papers' other pages, with the theme toggle beside it */
+    .left-controls { top: 24px; }
+    .left-controls .site-title { position: static; text-align: right; }
+    @media (max-width: 760px) {
+      .back-arrow { top: 28px; left: 24px; }
+      .left-controls { top: 20px; }
+    }
   </style>
+  <script>
+    /* a click that leaves for another page makes no sound (the page change
+       would only cut it off); __leaving marks it for the click's note */
+    (function () {
+      // (where the browser animates the page change itself, at once; otherwise
+      // after the page's own fade, as for a reload)
+      window.__afterSound = function (fn, ms) {
+        var vt = document.documentElement.classList.contains('vt') && !document.body.classList.contains('reloading');
+        return setTimeout(fn, vt ? 0 : ms);
+      };
+      document.addEventListener('click', function (e) {
+        window.__leaving = false;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if ((a.target && a.target !== '_self') || a.hasAttribute('download') || (a.getAttribute('href') || '').charAt(0) === '#') return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        window.__leaving = true;
+        setTimeout(function () { window.__leaving = false; }, 0);
+      }, true);
+    })();
+  </script>
 </head>
 <body>
-  <a class="site-title" href="../">The<br>Capital-AI</a>
+  <a class="back-arrow" href="../" aria-label="Back to the article">
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
   <div class="left-controls">
     <button class="theme-toggle" type="button" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -1049,6 +1151,7 @@
       </svg>
       <span class="ctl-note" aria-hidden="true">Theme <kbd>T</kbd></span>
     </button>
+    <a class="site-title" href="../">The<br>Capital-AI</a>
   </div>
   <nav class="top-nav" aria-label="Pages">
     <a href="../">Article</a>
@@ -1424,14 +1527,18 @@
   </main>
 
   <footer class="site-footer" data-design="slim">
+    <!-- the previous footer, hidden under the slim bar (?footer=full shows it) -->
+    <div class="footer-inner">
     <div class="footer-head">
       <p class="footer-title"><a href="../">capital.ai</a></p>
       <p class="footer-quote">&ldquo;The Purpose of a System Is What It Does&rdquo;</p>
       <p class="footer-pages"><a href="../">Article</a></p>
     </div>
+    </div>
       <div class="footer-bar">
         <p class="footer-title"><a href="../">capital.ai</a></p>
         <p class="footer-author">A project by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a> on critical accelerationism</p>
+        <p class="footer-epigraph"><em>“The Purpose of a System Is What It Does”</em></p>
         
         <div class="footer-menu">
           <button class="footer-burger" type="button" aria-expanded="false" aria-controls="footer-pages" aria-label="Pages"><span></span><span></span><span></span></button>
@@ -1600,6 +1707,176 @@
         document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
       })();
+  </script>
+  <script>
+    // as on the article: page changes ease out (or, where the browser animates
+    // them, go at once), F5 and Ctrl/Cmd+R ease out before reloading, and the
+    // same soft notes sound on clicks and on the theme
+    (function () {
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          document.body.classList.remove('page-leaving');
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var link = e.target.closest('a');
+        if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+        var url;
+        try { url = new URL(link.href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.hash) return;
+        e.preventDefault();
+        document.body.classList.add('page-leaving');
+        (window.__afterSound || setTimeout)(function () {
+          location.href = link.href;
+        }, 210);
+      });
+
+      // F5 and Ctrl/Cmd+R fade the page out before reloading
+      document.addEventListener('keydown', function (e) {
+        var reloadKey = e.key === 'F5' || ((e.key === 'r' || e.key === 'R') && (e.ctrlKey || e.metaKey) && !e.altKey);
+        if (!reloadKey || document.body.classList.contains('page-leaving')) return;
+        e.preventDefault();
+        document.body.classList.add('page-leaving', 'reloading');
+        (window.__afterSound || setTimeout)(function () { location.reload(); }, 210);
+      });
+
+      var audioCtx = null;
+      // C major pentatonic, C4 to E5. Clicks walk through it a step or two at a time.
+      var pianoNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+      var noteIndex = 2;
+
+      // every sound passes through one master volume, which fades out as a page
+      // leaves, so notes still ringing die away instead of being cut off
+      function out() {
+        if (!audioCtx.ttMaster) {
+          audioCtx.ttMaster = audioCtx.createGain();
+          audioCtx.ttMaster.connect(audioCtx.destination);
+        }
+        return audioCtx.ttMaster;
+      }
+      new MutationObserver(function () {
+        if (!audioCtx || !audioCtx.ttMaster) return;
+        var g = audioCtx.ttMaster.gain, now = audioCtx.currentTime;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(g.value, now);
+        if (document.body.classList.contains('page-leaving')) g.linearRampToValueAtTime(0, now + 0.2);
+        else g.linearRampToValueAtTime(1, now + 0.05);
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+      // A soft sine tone with a gentle swell and long fade, plus a faint octave.
+      // Sounds carry across page changes: every note is kept as a frequency, a
+      // start time and a fade; when the page goes, the notes still ringing are
+      // handed to the next page, which picks them up where they had reached.
+      var liveTones = [];
+      function toneAt(f, t0, p, d) {
+        var c = audioCtx.currentTime, nowMs = Date.now();
+        var start = c + (t0 - nowMs) / 1000, end = c + (t0 + d * 1000 - nowMs) / 1000;
+        if (end <= c + 0.05) return;
+        var A = 0.03;
+        var osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+        var gain = audioCtx.createGain();
+        if (start >= c) {
+          gain.gain.setValueAtTime(0, start);
+          gain.gain.linearRampToValueAtTime(p, start + A);
+          gain.gain.exponentialRampToValueAtTime(0.0001, end);
+          osc.start(start);
+        } else {
+          // already sounding: come in at the level it had reached
+          var el = c - start;
+          var v = el < A ? p * el / A : p * Math.pow(0.0001 / p, (el - A) / (d - A));
+          gain.gain.setValueAtTime(0.0001, c);
+          gain.gain.exponentialRampToValueAtTime(Math.max(v, 0.0002), c + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, end);
+          osc.start(c);
+        }
+        osc.connect(gain).connect(out());
+        osc.stop(end);
+        liveTones.push({ f: f, t0: t0, p: p, d: d });
+      }
+      window.addEventListener('pagehide', function () {
+        var now = Date.now();
+        var ringing = liveTones.filter(function (t) { return t.t0 + t.d * 1000 > now + 100; });
+        try { sessionStorage.setItem('capitalai.ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
+      });
+      (function () {
+        var data = null;
+        try { data = JSON.parse(sessionStorage.getItem('capitalai.ttTones')); sessionStorage.removeItem('capitalai.ttTones'); } catch (e) {}
+        if (!data || !data.tones || !data.tones.length || Date.now() - data.at > 4000) return;
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          var play = function () { data.tones.forEach(function (t) { toneAt(t.f, t.t0, t.p, t.d); }); };
+          if (audioCtx.state === 'running') play();
+          else audioCtx.resume().then(play, function () {});
+        } catch (e) {}
+      })();
+
+      function playSoftTone(freq, when, peak, decay) {
+        var t0 = Date.now() + (when - audioCtx.currentTime) * 1000;
+        toneAt(freq, t0, peak, decay);
+        toneAt(freq * 2, t0, peak * 0.12, decay * 0.6);
+      }
+
+      function playPianoClick(short) {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+          var steps = [-2, -1, 1, 2];
+          var next = noteIndex + steps[Math.floor(Math.random() * steps.length)];
+          if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
+          noteIndex = next;
+          var now = audioCtx.currentTime;
+          // (a click that leaves for another page: no sound, as the page change would cut it off)
+          if (short || window.__leaving) return;
+          playSoftTone(pianoNotes[noteIndex], now, short ? 0.08 : 0.045, short ? 0.18 : 2.8);
+          // A quieter answering note two scale steps above.
+          var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
+          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.04 : 0.16), short ? 0.032 : 0.018, short ? 0.13 : 2.4);
+        } catch (e) {}
+      }
+
+      // (a click that leaves for another page makes no sound: playPianoClick
+      // checks window.__leaving)
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.theme-toggle')) return;
+        playPianoClick();
+      });
+
+      function playThemeSound(toDark) {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+          var notes = toDark ? [392.00, 329.63, 261.63] : [261.63, 329.63, 392.00];
+          var start = audioCtx.currentTime;
+
+          notes.forEach(function (freq, i) {
+            playSoftTone(freq, start + i * 0.17, 0.05, 2.2);
+          });
+        } catch (e) {}
+      }
+
+      // the theme toggle: its own chord (the page's toggle, above, has already switched it)
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        playThemeSound(document.documentElement.getAttribute('data-theme') === 'dark');
+      });
+    })();
   </script>
 </body>
 </html>
